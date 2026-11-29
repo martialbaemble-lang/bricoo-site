@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Visuels Bricoo</title><style>body{font-family:sans-serif;background:#0E1320;color:#fff;margin:20px}
+.v{display:inline-block;margin:10px;text-align:center}img{width:220px;display:block;margin-bottom:6px}
+button{padding:10px 16px;font-size:15px;cursor:pointer}#etat{margin:12px 0;color:#F5B700}</style></head><body>
+<div id="etat">Cliquez sur « Copier » sous une image.</div>
+<script>
+const noms=["01_bricoo","02_attestation","03_cni","04_concours","05_cv","06_partenaires"];
+for(const n of noms){const d=document.createElement('div');d.className='v';
+ d.innerHTML=`<img src="${n}.jpg" alt=""><button id="b_${n}">Copier ${n.slice(0,2)}</button>`;document.body.appendChild(d);
+ d.querySelector('button').onclick=async()=>{try{const img=await createImageBitmap(await (await fetch(n+'.jpg')).blob());
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);
+  const png=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+  document.getElementById('etat').textContent='Copié : '+n;}catch(e){document.getElementById('etat').textContent='Erreur : '+e.message;}};}
+</script></body></html>
