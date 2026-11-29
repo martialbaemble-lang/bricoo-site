@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /payer
+Disallow: /webhook
+Disallow: /sms
+Sitemap: https://bricoo-services.com/sitemap.xml
