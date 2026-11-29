@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Relais</title></head>
+<body style="font-family:sans-serif">Transmission des visuels…<script>
+(async()=>{const noms=["01_bricoo","02_attestation","03_cni","04_concours","05_cv","06_partenaires"];
+ const cible=window.opener; if(!cible){document.body.textContent='Pas de fenêtre d\'origine.';return;}
+ for(const n of noms){const b=await (await fetch(n+'.jpg')).arrayBuffer(); cible.postMessage({bricoo:n,buf:b},'https://business.facebook.com',[b]);}
+ document.body.textContent='Visuels transmis.';})();
+</script></body></html>
